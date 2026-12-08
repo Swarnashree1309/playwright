@@ -4,6 +4,6 @@ with sync_playwright() as p:
     page = browser.new_page()
 
     page.goto("https://google.com")
-    page.wait_for_timeout(2000)
+    page.wait_for_timeout(5000)
     print(page.title())
     browser.close()
