@@ -3,6 +3,7 @@ from playwright.sync_api import Page, expect
 def test_locked_out_user(page:Page):
     page.goto("https://www.saucedemo.com")
     page.get_by_placeholder("Username").fill("locked_out_user")
+    page.wait_for_timeout(3000)
     page.get_by_placeholder("Password").fill("secret_sauce")
     page.get_by_role("button",name="Login").click()
 

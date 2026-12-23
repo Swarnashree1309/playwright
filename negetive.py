@@ -11,6 +11,6 @@ with sync_playwright() as p:
     page.wait_for_timeout(3000)
     error = page.locator("[data-test='error']")
     expect(error).to_be_visible()
-    expect(error).to_contain_text("locked out")
-    #expect(error).to_contain_text("locked in")
+    #expect(error).to_contain_text("locked out")
+    expect(error).to_contain_text("locked in")
     expect(page).to_have_url("https://www.saucedemo.com/")
