@@ -4,19 +4,19 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=False)
        
     # NEW: context with video recording
-    #'''context = browser.new_context(
+    #context = browser.new_context(
       #  viewport={"width": 1500, "height": 800},
        # record_video_dir="videos/",
         #record_video_size={"width": 1500, "height": 800},
     #)
-    #page = context.new_page()''' #use context.new_page() for video recording 
+    #page = context.new_page()  #use context.new_page() for video recording 
     page = browser.new_page()
     page = browser.new_page(viewport={"width": 1500, "height": 800})
     page.goto("https://www.saucedemo.com")
     
 
-    #page.get_by_placeholder("Username").fill("standard_user")    
-    page.get_by_placeholder("Username").fill("standard_user_wrong")
+    page.get_by_placeholder("Username").fill("standard_user")    
+    #page.get_by_placeholder("Username").fill("standard_user_wrong")
     page.get_by_placeholder("Password").fill("secret_sauce")
     page.wait_for_timeout(2000)
     page.get_by_role("button", name="Login").click()
@@ -56,4 +56,4 @@ with sync_playwright() as p:
 
     #context.close()
     #print("Video:",page.video.path())
-    browser.close()
+    browser.close()            
